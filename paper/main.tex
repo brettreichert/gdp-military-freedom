@@ -1,0 +1,387 @@
+% !TEX program = pdflatex
+% Compile in Overleaf: upload this folder or sync via Git.
+% Figures: upload PNGs from ../output/ into paper/figures/
+
+\documentclass[12pt, letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+}
+
+\doublespacing
+\setlength{\parindent}{0.5in}
+
+% ---------------------------------------------------------------------------
+% Title block — revise before submission
+% ---------------------------------------------------------------------------
+
+\title{%
+  \textbf{Wealth, Restraint, and Rearmament:}\\
+  \textbf{How Political Freedom Conditions the GDP--Military Spending Relationship}
+}
+
+\author{%
+  Author Name\thanks{Department, University. Email: \texttt{author@university.edu}.}\\
+  \and
+  Coauthor Name\thanks{Department, University. Email: \texttt{coauthor@university.edu}.}
+}
+
+\date{\today}
+
+% ---------------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+\textbf{Outline note:} Draft a 150--200 word abstract last. Core elements to include:
+\begin{itemize}[leftmargin=*, nosep]
+  \item \textbf{Question:} Does national wealth predict military burden, and does that relationship depend on political freedom?
+  \item \textbf{Data:} Country-year panel (159 countries, 2010--2022) merging World Development Indicators and Freedom House scores.
+  \item \textbf{Method:} OLS with robust standard errors; interaction between log GDP per capita and freedom.
+  \item \textbf{Finding:} A simple wealth--spending link is weak; freedom moderates it---wealthier less-free states allocate a larger share of GDP to the military, while the association is flatter in freer societies.
+  \item \textbf{Contribution:} Reconciles null bivariate results with a conditional theory of military burden; highlights institutional context as a scope condition.
+\end{itemize}
+\end{abstract}
+
+\newpage
+
+% ===========================================================================
+\section{Introduction}
+% ===========================================================================
+
+\noindent\textbf{Purpose of this section:} Hook the reader, state the puzzle, preview the answer.
+
+\paragraph{Opening puzzle.}
+Countries differ sharply in how much of their economy they devote to defense. Conventional expectations suggest that wealthier states can afford larger militaries; yet a naive look at cross-national data often reveals a weak or flat relationship between prosperity and military spending as a share of GDP. Why?
+
+\paragraph{Motivation and stakes.}
+Military expenditure shapes regional security, fiscal capacity, and development trade-offs. Understanding whether economic growth systematically translates into higher defense burdens---and under what political conditions---matters for debates on the ``peace dividend,'' alliance burden-sharing, and the security implications of rising middle-income powers.
+
+\paragraph{Research question.}
+\begin{quote}
+  \textit{To what extent is the relationship between GDP per capita and military expenditure as a share of GDP conditional on political freedom?}
+\end{quote}
+
+\paragraph{Core argument (thesis statement).}
+The effect of wealth on military burden is not uniform. In less-free political environments, economic capacity more readily converts into higher defense spending---whether through elite security priorities, external threat perceptions, or weaker legislative oversight. In freer societies, domestic constraints, transparency, and competing social demands flatten the wealth--spending gradient.
+
+\paragraph{Empirical preview.}
+Using a country-year panel (1,946 observations; 159 countries; 2010--2022), we estimate baseline and interaction models. Model~1 finds only a weak aggregate association ($R^2 \approx 0.01$). Model~2 shows that freedom significantly moderates the wealth--spending link ($R^2 \approx 0.25$): the interaction term is negative and statistically significant, indicating a steeper gradient in less-free states.
+
+\paragraph{Contribution.}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Theoretical:} Positions political freedom as a \textit{scope condition} on material theories of military spending.
+  \item \textbf{Empirical:} Explains why pooled cross-national analyses may understate structure---average slopes conceal heterogeneous relationships.
+  \item \textbf{Methodological:} Demonstrates interaction models and marginal-effects visualization as tools for comparative defense economics.
+\end{enumerate}
+
+\paragraph{Roadmap.}
+Section~\ref{sec:theory} reviews relevant literature and derives hypotheses. Section~\ref{sec:data} describes data and variables. Section~\ref{sec:methods} outlines the empirical strategy. Section~\ref{sec:results} presents results. Section~\ref{sec:robustness} discusses robustness extensions. Section~\ref{sec:discussion} interprets findings and limitations. Section~\ref{sec:conclusion} concludes.
+
+% ===========================================================================
+\section{Theory and Hypotheses}
+\label{sec:theory}
+% ===========================================================================
+
+\noindent\textbf{Purpose:} Situate the project in existing debates; move from general arguments to testable hypotheses.
+
+\subsection{Determinants of Military Expenditure}
+
+\paragraph{To develop.}
+Survey the comparative politics and international relations literature on defense spending determinants:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Economic capacity:} Wealth lowers the opportunity cost of defense \citep[e.g.,][]{dunne1995military, dixon1984arms}.
+  \item \textbf{Threat environment:} External rivals, neighbors at war, alliance commitments \citep{ball1983arms}.
+  \item \textbf{Regime type and domestic politics:} Democracies vs.\ autocracies; audience costs; budgetary oversight \citep{fordham2001military, palmer2002economic}.
+  \item \textbf{Rent-seeking and military--industrial interests:} Bureaucratic and sectoral pressures on budgets.
+\end{itemize}
+
+\subsection{Freedom as Institutional Constraint}
+
+\paragraph{To develop.}
+Connect Freedom House scores (political rights + civil liberties) to the \textit{conversion} of economic resources into defense output:
+\begin{itemize}[leftmargin=*]
+  \item Freer states face stronger electoral and civil-society checks on discretionary military expansion.
+  \item Less-free states may prioritize regime security, enabling leaders to channel growth into coercive capacity.
+  \item Freedom is not merely a control variable---it is a \textit{moderator} of how GDP maps onto military burden.
+\end{itemize}
+
+\subsection{Hypotheses}
+
+\begin{description}[leftmargin=1.5cm, style=nextline]
+  \item[\textbf{H1 (Baseline wealth effect).}]
+    Higher GDP per capita is positively associated with military expenditure as a share of GDP.
+    \textit{Note:} May hold only weakly in pooled samples.
+
+  \item[\textbf{H2 (Freedom main effect).}]
+    Greater political freedom is associated with lower military expenditure, conditional on wealth.
+
+  \item[\textbf{H3 (Interaction / core hypothesis).}]
+    The positive effect of GDP per capita on military expenditure is \textbf{stronger} in less-free countries and \textbf{weaker} in freer countries.
+    \textit{Operational implication:} Negative coefficient on $\log(\text{GDP}) \times \text{Freedom}$.
+\end{description}
+
+% ===========================================================================
+\section{Data and Variables}
+\label{sec:data}
+% ===========================================================================
+
+\noindent\textbf{Purpose:} Transparent description of sources, sample, and measurement.
+
+\subsection{Data Sources}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Data sources and variable construction}
+  \label{tab:data}
+  \begin{tabular}{@{}lllp{5.5cm}@{}}
+    \toprule
+    Variable & Source & Code / Series & Notes \\
+    \midrule
+    GDP per capita & World Development Indicators & \texttt{NY.GDP.PCAP.KD} & Constant 2015 US\$ \\
+    Military expenditure & WDI / SIPRI & \texttt{MS.MIL.XPND.GD.ZS} & \% of GDP \\
+    Freedom score & Freedom House; via OWID & Total (0--100) & PR + CL aggregate \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Sample}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Unit of analysis:} Country-year.
+  \item \textbf{Time period:} 2010--2022 (expand or restrict as needed).
+  \item \textbf{Coverage:} 159 countries after merging WDI and Freedom House on ISO3 codes and year.
+  \item \textbf{Observations:} 1,946 complete country-years.
+  \item \textbf{Exclusions:} Regional and income aggregates dropped; list any additional exclusions (e.g., wartime outliers) in robustness section.
+\end{itemize}
+
+\subsection{Variable Definitions}
+
+\paragraph{Dependent variable.}
+$\textit{MilExp}_{it}$: military expenditure as a percentage of GDP.
+
+\paragraph{Key independent variables.}
+\begin{align*}
+  \log GDP_{it} &= \ln(\text{GDP per capita}_{it}) \\
+  \textit{Freedom}_{it} &= \text{Freedom House total score}_{it} \quad (0 = least free,\; 100 = most free) \\
+  \widetilde{\textit{Freedom}}_{it} &= \textit{Freedom}_{it} - \bar{\textit{Freedom}} \quad \text{(centered for interpretation)}
+\end{align*}
+
+\paragraph{Interaction term.}
+$\log GDP_{it} \times \widetilde{\textit{Freedom}}_{it}$ captures whether the wealth--spending slope varies with freedom.
+
+\subsection{Descriptive Statistics}
+
+\noindent\textit{[TODO: Insert Table~\ref{tab:descriptives}---means, SDs, min/max for all variables; optionally correlation matrix.]}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Descriptive statistics (placeholder)}
+  \label{tab:descriptives}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Variable & $N$ & Mean & SD & Min & Max \\
+    \midrule
+    Military expenditure (\% GDP) & 1946 & 1.85 & 1.56 & 0.03 & 25.64 \\
+    GDP per capita (2015 US\$)    & 1946 & 13{,}379 & 18{,}748 & 254 & 110{,}873 \\
+    Log GDP per capita            & 1946 & 8.59 & 1.43 & 5.54 & 11.62 \\
+    Freedom score                 & 1946 & 58.90 & 27.94 & 2 & 100 \\
+    \bottomrule
+  \end{tabular}
+  \\
+  \footnotesize \textit{Note:} Maximum military expenditure driven by Ukraine (2022, wartime shock). Consider reporting medians and a robustness sample without extreme conflict years.
+\end{table}
+
+% ===========================================================================
+\section{Empirical Strategy}
+\label{sec:methods}
+% ===========================================================================
+
+\noindent\textbf{Purpose:} Specify models clearly; acknowledge limits of causal inference.
+
+\subsection{Baseline Model}
+
+\begin{equation}
+  \textit{MilExp}_{it} = \beta_0 + \beta_1 \log GDP_{it} + \varepsilon_{it}
+  \label{eq:baseline}
+\end{equation}
+
+\noindent
+Equation~\eqref{eq:baseline} tests whether wealth alone predicts defense burden. We expect $\beta_1 > 0$ under H1, but the pooled association may be weak.
+
+\subsection{Interaction Model}
+
+\begin{equation}
+  \textit{MilExp}_{it} = \beta_0 + \beta_1 \log GDP_{it} + \beta_2 \widetilde{\textit{Freedom}}_{it} + \beta_3 \bigl(\log GDP_{it} \times \widetilde{\textit{Freedom}}_{it}\bigr) + \varepsilon_{it}
+  \label{eq:interaction}
+\end{equation}
+
+\noindent
+H3 implies $\beta_3 < 0$: as freedom increases, the marginal effect of $\log GDP$ on $\textit{MilExp}$ declines. The marginal effect of wealth at freedom level $f$ is:
+\[
+  \frac{\partial \textit{MilExp}}{\partial \log GDP} = \beta_1 + \beta_3 (f - \bar{f}).
+\]
+
+\subsection{Estimation Details}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Estimator:} Ordinary least squares (OLS).
+  \item \textbf{Standard errors:} HC1 heteroskedasticity-robust \citep{white1980heteroskedasticity}.
+  \item \textbf{Future extensions:} Country-clustered SE; year fixed effects; random effects; system GMM (outline in Section~\ref{sec:robustness}).
+\end{itemize}
+
+\subsection{Identification and Limitations (draft honestly)}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Observational design:} Results describe conditional associations, not causal effects.
+  \item \textbf{Omitted variables:} Threat environment, alliance membership, civil conflict, oil rents.
+  \item \textbf{Reverse causality:} High military spending may depress growth (especially in prolonged conflicts).
+  \item \textbf{Measurement:} Freedom scores are contested; military spending data missing for some states.
+  \item \textbf{Outliers:} Wartime shocks (e.g., Ukraine 2022) may leverage estimates.
+\end{itemize}
+
+% ===========================================================================
+\section{Results}
+\label{sec:results}
+% ===========================================================================
+
+\noindent\textbf{Purpose:} Present findings; interpret coefficients; connect tables to figures.
+
+\subsection{Main Regression Results}
+
+\input{tables/regression_main.tex}
+
+\paragraph{Model 1 (baseline).}
+A one-unit increase in $\log GDP$ is associated with a 0.12 percentage-point increase in military spending as a share of GDP ($p < 0.01$), but the model explains little variance ($R^2 = 0.012$). The near-flat pooled relationship motivates the interaction framework.
+
+\paragraph{Model 2 (interaction).}
+\begin{itemize}[leftmargin=*]
+  \item $\beta_1 = 0.464^{***}$: at mean freedom, wealth is positively associated with military burden.
+  \item $\beta_2 = 0.040^{***}$: freer countries spend more at a given GDP level \textit{[interpret carefully---may reflect confounding; discuss]}.
+  \item $\beta_3 = -0.008^{***}$: supports H3. The wealth gradient is steeper where freedom is lower.
+  \item $R^2 = 0.253$: freedom and its interaction substantially improve fit.
+\end{itemize}
+
+\subsection{Visualizing the Interaction}
+
+\noindent\textit{Upload figures from the analysis pipeline to \texttt{paper/figures/}.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/plot_marginal_effects_freedom.png}
+  \caption{Predicted military expenditure by log GDP per capita at low (25th percentile), average, and high (75th percentile) freedom levels. Estimates from the interaction model (Equation~\ref{eq:interaction}) on the full panel. Shaded points: country-year observations.}
+  \label{fig:marginal}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/plot_faceted_freedom_2022.png}
+  \caption{Military expenditure and log GDP per capita in 2022, by freedom tercile. Dashed lines: group-specific OLS fits. Low-freedom countries exhibit the steepest slope ($+0.56$); high-freedom countries exhibit a flatter gradient ($+0.12$).}
+  \label{fig:faceted}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/plot_grouped_slopes_2022.png}
+  \caption{Grouped scatter with freedom tercile regression lines (2022). Illustrates why a single pooled slope obscures heterogeneous relationships.}
+  \label{fig:grouped}
+\end{figure}
+
+\paragraph{Substantive interpretation (draft).}
+At low freedom (score $\approx 34$), predicted military burden rises sharply with wealth. At high freedom (score $\approx 84$), the predicted line is nearly flat: prosperity does not necessarily translate into a larger defense share of GDP. This pattern is consistent with institutional theories emphasizing oversight and competing budget priorities in open polities.
+
+% ===========================================================================
+\section{Robustness and Extensions}
+\label{sec:robustness}
+% ===========================================================================
+
+\noindent\textbf{Purpose:} Anticipate reviewer concerns; pre-register extensions to run.
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Conflict outliers:} Re-estimate excluding Ukraine 2022 and/or all observations with military expenditure $> 10\%$ of GDP.
+  \item \textbf{Alternative freedom measures:} Polity IV, V-Dem liberal democracy index, EIU democracy index.
+  \item \textbf{Year fixed effects:} $\textit{MilExp}_{it} = \cdots + \gamma_t + \varepsilon_{it}$ to absorb global shocks.
+  \item \textbf{Country fixed effects:} Within-country variation only; sacrifices freedom variation but controls time-invariant confounders.
+  \item \textbf{Clustered standard errors:} Cluster by country.
+  \item \textbf{Additional controls:} Population, region dummies, ongoing conflict (UCDP), NATO membership, oil exporter status.
+  \item \textbf{Alternative dependent variable:} Log military spending per capita; spending in constant USD.
+  \item \textbf{Subsample analysis:} Pre- vs.\ post-2014; developing vs.\ developed countries.
+\end{enumerate}
+
+% ===========================================================================
+\section{Discussion}
+\label{sec:discussion}
+% ===========================================================================
+
+\subsection{Theoretical Implications}
+
+\paragraph{To develop.}
+\begin{itemize}[leftmargin=*]
+  \item Material capacity alone is insufficient to explain defense burdens; institutions shape how resources are allocated.
+  \item Revisit democratic peace and ``capitalist peace'' literatures: freer economies may not militarize proportionally with growth.
+  \item Less-free rising powers may present distinct security externalities if growth systematically converts to coercive capacity.
+\end{itemize}
+
+\subsection{Policy Relevance}
+
+\paragraph{To develop.}
+Alliance burden-sharing debates; expectations about middle-income military modernization; implications for foreign aid and governance promotion.
+
+\subsection{Limitations}
+
+\begin{itemize}[leftmargin=*]
+  \item Observational cross-national design limits causal claims.
+  \item Freedom House scores may conflate de jure rights with de facto constraints.
+  \item Military spending $\neq$ military capability (price levels, personnel vs.\ capital intensity differ).
+  \item Panel includes acute shocks (Syria, Ukraine) that violate stable-parameter assumptions.
+\end{itemize}
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ===========================================================================
+
+\noindent\textbf{Purpose:} Restate question, summarize answer, point forward.
+
+\paragraph{Draft closing argument.}
+A simple pooled analysis suggests that wealth weakly predicts military spending as a share of GDP. Once political freedom enters the model---especially as an interaction with wealth---a clearer structure emerges. Economic growth is more likely to manifest as a rising defense burden where political constraints are weak; in freer societies, the same growth does not automatically produce militarization. Future work should incorporate threat indicators, causal designs, and finer measures of civil--military relations to move from conditional association toward mechanism.
+
+% ===========================================================================
+% References
+% ===========================================================================
+
+\bibliographystyle{apsr}
+\bibliography{references}
+
+% ===========================================================================
+\appendix
+\section{Replication Appendix (outline)}
+% ===========================================================================
+
+\noindent
+\begin{itemize}[leftmargin=*]
+  \item Code repository: \texttt{run.py} and \texttt{src/gdp\_mil\_freedom/}.
+  \item Data: WDI via \texttt{wbgapi}; Freedom House via Our World in Data CSV.
+  \item Output files: \texttt{merged\_data.csv}, regression tables, figures.
+  \item \textit{[TODO: Add data availability statement and IRB exemption note if applicable.]}
+\end{itemize}
+
+\end{document}
